@@ -84,6 +84,22 @@ export const experiences = [
     skills: ["ReactJS", "NodeJS", "TailwindCSS", "REST API", "JavaScript"],
   },
   {
+    title: "3rd Runner Up - Minithon Hackathon",
+    company: "Thadomal Shanayee Engineering College",
+    duration: "September 2025",
+    description:
+      "GradNest addresses the common challenge students face when searching for clear, comparable, and comprehensive information about on- or off-campus accommodations. The problem is that critical details like pricing, capacity, specific amenities (like AC or attached bathrooms), and resident feedback are often scattered across multiple sources or outdated PDF documents, making it impossible to confidently compare options. This application solves that by creating a single, centralized, and visually appealing hub that clearly presents every piece of relevant data—from an overview on the main page to detailed galleries, testimonials, and FAQs on the room's dedicated page—allowing students to make fast, informed decisions about where they will live.",
+    skills: [
+      "ReactJS",
+      "Node.js",
+      "MongoDB",
+      "ExpressJS",
+      "TailwindCSS",
+      "Team Collaboration",
+      "Problem Solving",
+    ],
+  },
+  {
     title: "Participant - DMCE Hackathon",
     company: "Datta Meghe College of Engineering",
     duration: "March 2024",
