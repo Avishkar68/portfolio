@@ -35,13 +35,9 @@ const ProjectCard = ({
           <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
             <div
               onClick={() => window.open(source_code_link, "_blank")}
-              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
+              className="black-gradient bg-white opacity-70 w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
             >
-              <img
-                src={"https://i.ibb.co/KGBzX2v/github.png"}
-                alt="source code"
-                className="w-[30px] object-contain bg-black rounded-[50%]"
-              />
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="black" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-move-up-right-icon lucide-move-up-right"><path d="M13 5H19V11"/><path d="M19 5L5 19"/></svg>
             </div>
           </div>
         </div>
@@ -66,7 +62,7 @@ const ProjectCard = ({
   );
 };
 
-const Projects = ({id}) => {
+const Projects = ({ id }) => {
   const [selectedCategory, setSelectedCategory] = useState("frontend"); // Default category
   const [showDropdown, setShowDropdown] = useState(false);
 
@@ -113,7 +109,7 @@ const Projects = ({id}) => {
         {/* card container */}
         {selectedCategory == "frontend" ? (
           <>
-            <div className="  flex flex-col gap-10 md:gap-0 md:flex-row items-center justify-around w-[84vw] min:h-[60vh] ">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 w-[84vw] min-h-[60vh]">
               {projects.map((project, index) => (
                 <ProjectCard
                   key={`project-${index}`}
@@ -122,6 +118,7 @@ const Projects = ({id}) => {
                 />
               ))}
             </div>
+
           </>
         ) : null}
         {selectedCategory == "backend" ? (
