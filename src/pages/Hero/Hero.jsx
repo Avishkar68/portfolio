@@ -1,250 +1,183 @@
-import React, { useState, useEffect } from "react";
-import { TextFade } from "../../components/TextFade";
-import { TextFadeReverse } from "../../components/TextFadeReverse";
-import { TiThMenu } from "react-icons/ti";
-import { IoMdClose } from "react-icons/io";
-import { AnimatePresence, motion } from "framer-motion";
-import "./Hero.css";
+import { motion } from "framer-motion";
+import { FiArrowDownRight, FiArrowUpRight, FiExternalLink } from "react-icons/fi";
 import logo from "../../assets/logoak.png";
-import logodark from "../../assets/logodark.png";
-import { TextFadeMob } from "../../components/TextFadeMob";
-import { TextFadeReverseMob } from "../../components/TextFadeReverseMob";
-import { TypingAnimation } from "../../components/TypingText";
-const Hero = ({ id }) => {
-  const [isNav, setIsNav] = useState(false);
-  const [showAnimations, setShowAnimations] = useState(true); // Track if animations should show
+import { siteConfig } from "../../Data/portfolioData";
 
-  useEffect(() => {
-    // Disable animations after the initial load
-    const timer = setTimeout(() => {
-      setShowAnimations(false);
-    }, 1000); // Adjust time based on animation duration
-
-    return () => clearTimeout(timer); // Cleanup on unmount
-  }, []);
-
-  const handleMenuClick = () => {
-    setIsNav((prev) => !prev);
-    console.log("isNav state:", !isNav);
-  };
-
-  const menuVariants = {
-    initial: { scaleY: 0, originY: 0 },
-    animate: {
-      scaleY: 1,
-      transition: { duration: 0.5, ease: [0.12, 0, 0.39, 0] },
-    },
-    exit: {
-      scaleY: 0,
-      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-  const menuListVars = {
-    initial: {
-      y: "30vh",
-      transition: {
-        duration: 0.5,
-      },
-    },
-    open: {
-      y: "0",
-      transition: {
-        duration: 0.7,
-      },
-    },
-  };
-
-  const containerVars = {
-    initial: {
-      transition: {
-        staggerChildren: 0.09,
-        staggerDirection: -1,
-      },
-    },
-    open: {
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.09,
-        staggerDirection: 1,
-      },
-    },
-  };
-  const scrollToSection = (id) => {
-    setIsNav(false);
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-      setIsNav(false); // Close the menu after navigating
-    }
-  };
-
+const Hero = () => {
   return (
-    <>
-      <AnimatePresence>
-        {isNav && (
+    <section
+      id="hero"
+      className="relative z-10 flex min-h-[min(100svh,820px)] w-full items-center pb-12 pt-[92px] md:pb-16 md:pt-[104px]"
+    >
+      <div className="container-main w-full">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+          {/* Left Column (~60%): Identity, Headline, Value Prop & CTAs */}
           <motion.div
-            className="bg-yellow-200  origin-top h-[100vh] w-[100vw] fixed top-0 left-0 z-50"
-            variants={menuVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7"
           >
-            <div className="h-[80px] flex items-center justify-between px-4">
-              <div className="m-2 w-[40px]">
-                <img src={logodark} />
-              </div>
-              <IoMdClose
-                className="text-4xl font-bold cursor-pointer"
-                onClick={handleMenuClick}
-              />
+            {/* Availability Badge & Location */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/90 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-subtle"
+                  aria-hidden="true"
+                />
+                {siteConfig.availability}
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">
+                {siteConfig.location}
+              </span>
             </div>
-            <motion.div
-              variants={containerVars}
-              initial="initial"
-              animate="open"
-              exit="initial"
-              className="h-[80vh] flex items-center justify-center navfont "
-            >
-              <ul className="flex flex-col items-center justify-center text-3xl font-medium gap-4 overflow-hidden">
-                <motion.div variants={menuListVars}>
-                  <li className="cursor-pointer">
-                    <a href="#tech" onClick={handleMenuClick}>
-                      KNOW MY STACK
-                    </a>
-                  </li>
-                </motion.div>
-                <motion.div variants={menuListVars}>
-                  <li className="cursor-pointer">
-                    <a href="#experience" onClick={handleMenuClick}>
-                      EXPERIENCE
-                    </a>
-                  </li>
-                </motion.div>
-                <motion.div variants={menuListVars}>
-                  <li className="cursor-pointer">
-                    <a href="#projects" onClick={handleMenuClick}>
-                      MY PROJECTS
-                    </a>
-                  </li>
-                </motion.div>
-                <motion.div variants={menuListVars}>
-                  <li className="cursor-pointer">
-                    <a href="#contact" onClick={handleMenuClick}>
-                      GET IN TOUCH
-                    </a>
-                  </li>
-                </motion.div>
-               
-              </ul>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
-      {!isNav && (
-        <section
-          id={id}
-          className="hidden md:block h-[100vh] w-[100vw] bg-black text-white px-2  md:mb-16"
-        >
-          <div className="h-[80px] flex items-center justify-between">
-            <div className="m-2 w-[40px]">
-              <img src={logo} />
+            {/* Oversized Signature Name */}
+            <div className="mt-5 md:mt-6">
+              <h1 className="select-none text-[clamp(2.5rem,7.2vw,5.8rem)] font-bold uppercase leading-[0.9] tracking-[-0.045em] text-ink">
+                <span className="block">{siteConfig.firstName}</span>
+                <span className="block text-ink/90">{siteConfig.lastName}</span>
+              </h1>
             </div>
-            <div className="flex gap-16 items-center">
-              <a href="https://github.com/Avishkar68" className="link1">
-                Github
-              </a>
-              <a
-                href="https://www.linkedin.com/in/avishkar-kakade-16536124b/"
-                className="link1"
-              >
-                LinkedIn
-              </a>
-              <a href="https://x.com/avi_68_" className="link1">
-                Twitter
-              </a>
-              <TiThMenu
-                className="text-4xl cursor-pointer"
-                onClick={handleMenuClick}
+
+            {/* Core Value Proposition */}
+            <div className="mt-6 border-t border-border/80 pt-6 md:mt-7 md:pt-7">
+              <h2 className="text-[clamp(1.35rem,2.4vw,1.95rem)] font-semibold leading-[1.28] tracking-[-0.02em] text-ink">
+                I build websites, apps and software for your business.
+              </h2>
+
+              <p className="mt-3 max-w-[54ch] text-[15px] leading-[1.65] text-muted md:text-[16px]">
+                Whether you&apos;re starting something new or improving an existing
+                business, I can help you build the right digital solution.
+              </p>
+
+              {/* CTAs */}
+              <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+                <a
+                  href="#contact"
+                  className="btn-primary w-full sm:w-auto"
+                >
+                  Let&apos;s Discuss Your Project
+                  <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href="#work"
+                  className="btn-secondary w-full sm:w-auto"
+                >
+                  See My Work
+                  <FiArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column (~40%): Visual Portrait Composition & Founder Identity */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-center lg:col-span-5 lg:items-end"
+          >
+            <div className="relative w-full max-w-[380px]">
+              {/* Subtle ambient back-glow blending into black */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-3 rounded-2xl bg-gradient-to-b from-accent/10 via-transparent to-transparent opacity-60 blur-xl"
               />
+
+              {/* Portrait Composition Frame */}
+              <div className="relative overflow-hidden rounded-sm border border-border/80 bg-[#080808] p-1.5 shadow-2xl">
+                {siteConfig.portraitPhoto ? (
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#050505]">
+                    <img
+                      src={siteConfig.portraitPhoto}
+                      alt={siteConfig.name}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+                    />
+                    {/* Natural Vignette Fade to black background */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent" />
+                  </div>
+                ) : (
+                  /* High-end Architectural Portrait Placeholder (Replaceable) */
+                  <div
+                    aria-label="Portrait of Avishkar Kakade"
+                    className="relative flex aspect-[4/5] w-full flex-col justify-between overflow-hidden rounded-sm border border-border/50 bg-gradient-to-b from-[#111111] via-[#090909] to-[#050505] p-6"
+                  >
+                    {/* Atmospheric radial mask */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/[0.04] via-transparent to-black"
+                    />
+
+                    {/* Top status line */}
+                    <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
+                      <span className="flex items-center gap-1.5 text-ink/80">
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                        Founder &amp; Builder
+                      </span>
+                      <span>Mumbai · India</span>
+                    </div>
+
+                    {/* Center Brand Monogram / Silhouette Space */}
+                    <div className="relative z-10 my-auto flex flex-col items-center text-center">
+                      <div className="flex h-20 w-20 items-center justify-center rounded-full border border-border/80 bg-[#0d0d0d] shadow-inner transition-transform duration-300 hover:scale-105">
+                        <img
+                          src={logo}
+                          alt="Avishkar Kakade monogram"
+                          className="h-10 w-auto opacity-85"
+                        />
+                      </div>
+                      <p className="mt-4 text-sm font-semibold tracking-[-0.01em] text-ink">
+                        {siteConfig.name}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-muted">
+                        Founder &amp; Product Engineer
+                      </p>
+                    </div>
+
+                    {/* Bottom subtle camera/portrait label */}
+                    <div className="relative z-10 border-t border-border/60 pt-3 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-subtle">
+                      Avishkar Kakade · Portrait
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Subtitle Credentials — Developer. Builder. Founder. */}
+              <div className="mt-5 space-y-3">
+                <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.22em] text-accent">
+                  {siteConfig.heroTagline}
+                </p>
+
+                {/* Subtle, clickable live platform credentials */}
+                <div className="space-y-2 border-t border-border/80 pt-3">
+                  {siteConfig.heroCredentials.map((cred) => (
+                    <a
+                      key={cred.title}
+                      href={cred.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between py-1 text-[13px] text-muted transition-colors hover:text-ink"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="h-1 w-1 rounded-full bg-border-strong group-hover:bg-accent" />
+                        <span className="font-medium text-ink/90 group-hover:text-ink">
+                          {cred.title}
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-subtle group-hover:text-accent">
+                        {cred.badge}
+                        <FiExternalLink className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="font-semibold px-10">
-            {showAnimations && (
-              <>
-                <TextFade
-                  className="text-[84px] leading-[100px] pt-72 md:pt-[100px] md:text-[260px] md:leading-[24vh] text-left"
-                  text="AVISHKAR"
-                />
-                <TextFadeReverse
-                  className="text-[84px] leading-[100px] md:text-[260px] md:leading-[44vh] text-right"
-                  text="KAKADE"
-                />
-              </>
-            )}
-            {!showAnimations && (
-              <>
-                <h1 className="text-[84px] leading-[100px] pt-72 md:pt-[100px] md:text-[260px] md:leading-[24vh] text-left">
-                  AVISHKAR
-                </h1>
-                <h1 className="text-[84px] leading-[100px] md:text-[260px] md:leading-[44vh] text-right">
-                  KAKADE
-                </h1>
-              </>
-            )}
-          </div>
-        </section>
-      )}
-      {!isNav && (
-        <div className="md:hidden min-h-[100vh] w-[100vw] bg-black text-white px-2  mb-16">
-          <div className="h-[80px] flex items-center justify-between  ">
-            <div className="m-2 w-[40px]">
-              <img src={logo} />
-            </div>
-            <div className="md:hidden flex gap-16 items-center">
-              <TiThMenu
-                className="text-4xl cursor-pointer"
-                onClick={handleMenuClick}
-              />
-            </div>
-          </div>
-          <div className="font-semibold ">
-            {showAnimations && (
-              <>
-                <TextFadeMob
-                  className="text-[18vw] md:leading-[90px] pt-20 text-left"
-                  text="AVISHKAR"
-                />
-                <TextFadeReverseMob
-                  className="text-[18vw] md:leading-[90px]  text-right"
-                  text="KAKADE"
-                />
-              </>
-            )}
-            {!showAnimations && (
-              <>
-                <h1 className="text-[18vw] leading-[90px] pt-24  text-left">
-                  AVISHKAR
-                </h1>
-                <h1 className="text-[18vw] leading-[90px]  text-right">
-                  KAKADE
-                </h1>
-              </>
-            )}
-          </div>
-          <div className="w-[90vw]  md:hidden  mt-10 text-left p-10 mx-auto bg-gray-900 rounded-lg ">
-            <TypingAnimation> Hi, I’m Avishkar..</TypingAnimation>
-            <TypingAnimation>
-              A passionate and detail-oriented developer who thrives on crafting
-              innovative and impactful solutions. With expertise in the MERN
-              stack, I specialize in developing interactive and user-centric web
-              applications that combine sleek designs, smooth animations, and
-              dynamic responsiveness.
-            </TypingAnimation>
-          </div>
+          </motion.div>
         </div>
-      )}
-    </>
+      </div>
+    </section>
   );
 };
 
